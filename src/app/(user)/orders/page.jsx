@@ -14,13 +14,11 @@ import {
   FiChevronUp,
   FiPackage,
   FiTag,
-  FiDollarSign,
 } from 'react-icons/fi'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { fetchProducts } from '@/features/products/productsSlice'
 import { fetchAllCategories } from '@/features/categories/categoriesSlice'
-import { FaRupeeSign } from 'react-icons/fa'
 import { getProductCost } from '@/utils/productPricing'
 
 export default function OrdersPage() {
@@ -353,13 +351,11 @@ export default function OrdersPage() {
                                         Price
                                       </div>
                                       <div className="font-medium text-gray-900 flex items-center">
-                                        <FaRupeeSign
-                                          size={14}
-                                          className="mr-0.5"
-                                        />
+                                        <span className="mr-1">$</span>
                                         {getProductCost(
                                           itemDetails.product,
                                         ).toFixed(2)}
+                                        <span className="ml-1">USD</span>
                                       </div>
                                     </div>
                                   </div>
